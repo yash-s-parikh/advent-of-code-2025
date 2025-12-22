@@ -7,6 +7,7 @@ starting_location = 50
 current_location = starting_location
 zero_crossed = 0 
 password = 0
+zero_crosses = 0
 # Iterate through each line of the input file
 # and perform the listed operation
 for line in input_file:
@@ -16,29 +17,21 @@ for line in input_file:
         exit()
     # Input is fine; process
     else:
-        print(line)
-        zero_crossed = 0
+        zero_crosses = 0
+        previous_location = current_location
         # Collect turning distance from input 
         distance = int(line[1:])
         # Increment if direction is R
         if (line[0] == "R"):
-            zero_crossed = (current_location + distance) // 100
             current_location = (current_location + distance) % 100
+            zero_crosses = (distance // 100) +(previous_location + distance%100 > 100)
         # Decrement if direction is L
         else:
-            zero_crossed = -1 * ((current_location - distance) // 100)
             current_location = (100 + current_location - distance) % 100
+            zero_crosses = (distance // 100) + (previous_location - distance%100 < 0 and previous_location != 0)
 
-        if (current_location == 0):
-            password += 1
-            if(zero_crossed > 0):
-                password += zero_crossed - 1
-        elif(zero_crossed > 0):
-            password += zero_crossed
-        
-        print(current_location, zero_crossed, password)
-
-
+        password += (current_location == 0) + zero_crosses
+            
 print(password)
     
         
